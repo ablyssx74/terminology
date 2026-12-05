@@ -19,6 +19,14 @@ published.
   are not quoted.
 * dragging links or text out of the window is not implemented.
 
+## Revision 10 (2026-12-04)
+
+Tag `haiku-1.14.0-10`, source `07d6fec` (as revision 9).
+
+* the package asks for Haiku hrev60072 or newer instead of hrev60200, so it
+  installs on RenkuOS too. It is revision 9 repackaged. After a build,
+  `fix-hpkg.sh` sets this requirement.
+
 ## Revision 9 (2026-10-09)
 
 Tag `haiku-1.14.0-9`, source `07d6fec`. Needs `efl` revision 11.

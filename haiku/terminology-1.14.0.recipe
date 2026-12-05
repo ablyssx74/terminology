@@ -6,7 +6,7 @@ background images and more."
 HOMEPAGE="https://www.enlightenment.org/about-terminology"
 COPYRIGHT="2012-2026 Carsten Haitzler and contributors"
 LICENSE="BSD (2-clause)"
-REVISION="9"
+REVISION="10"
 SOURCE_URI="git+https://github.com/ablyssx74/terminology.git#07d6fec4b29f252d671f2a116a5e6788e6be7bdf"
 SOURCE_DIR="terminology"
 ADDITIONAL_FILES="terminology.rdef"
@@ -26,6 +26,9 @@ PROVIDES="
 	cmd:tyq
 	cmd:tysend
 	"
+# HaikuPorter replaces the version of "haiku" below with that of the system the
+# package is built on. For RenkuOS, whose base is older, run fix-hpkg.sh (beside
+# this recipe) on the built packages.
 REQUIRES="
 	haiku
 	efl
