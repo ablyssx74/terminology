@@ -119,7 +119,8 @@ tybench_sources = ['termptyesc.c', 'termptyesc.h',
 
 terminology_haiku_sources = []
 terminology_haiku_dependencies = []
-if host_machine.system() == 'haiku'
+# (also on Vitruvian, which has Haiku's kits on Linux)
+if host_machine.system() == 'haiku' or dependency('vos', required: false).found()
   # answers the quit request of a shutdown or a reboot (see haiku_shutdown.cpp)
   terminology_haiku_sources = ['haiku_shutdown.cpp', 'haiku_shutdown.h']
   terminology_haiku_dependencies = [cc.find_library('be')]

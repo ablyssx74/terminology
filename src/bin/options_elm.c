@@ -13,7 +13,15 @@ launch_elm_config(void *_data EINA_UNUSED,
 {
    Ecore_Exe *exe;
 
-   exe = ecore_exe_run(_elementary_config, NULL);
+   const char *cmd = _elementary_config;
+
+#ifdef __VOS__
+   /* The one beside this program first: it is not in the PATH that the
+    * desktop gives to what it starts. */
+   if (!access(PACKAGE_BIN_DIR "/elementary_config", X_OK))
+     cmd = PACKAGE_BIN_DIR "/elementary_config";
+#endif
+   exe = ecore_exe_run(cmd, NULL);
    ecore_exe_free(exe);
 }
 

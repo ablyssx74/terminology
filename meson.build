@@ -30,7 +30,7 @@ config_data.set_quoted('LOCALEDIR', join_paths(prefix, get_option('localedir')))
 
 host_os = host_machine.system()
 
-if host_os == 'haiku'
+if host_os == 'haiku' or dependency('vos', required: false).found()
    add_languages('cpp')
 endif
 
