@@ -1,4 +1,7 @@
 #include "private.h"
+#ifdef __HAIKU__
+# include <dlfcn.h>
+#endif
 
 #include <Elementary.h>
 #include <Efreet.h>
@@ -566,7 +569,19 @@ Eina_Bool
 config_translucency_supported(void)
 {
 #ifdef __HAIKU__
-   return EINA_FALSE;
+   /* what is behind a window shows only where the desktop is composited:
+    * RenkuOS says so in libbe, which Haiku has no such function in */
+   static int supported = -1;
+
+   if (supported < 0)
+     {
+        void *libbe = dlopen("libbe.so", RTLD_NOW | RTLD_LOCAL);
+        Eina_Bool (*is_composited)(void) = NULL;
+
+        if (libbe) is_composited = dlsym(libbe, "is_composited_desktop");
+        supported = is_composited && is_composited();
+     }
+   return supported;
 #else
    return EINA_TRUE;
 #endif
