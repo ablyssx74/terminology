@@ -1,4 +1,7 @@
 #include "private.h"
+#ifdef __VOS__
+# include <dlfcn.h>
+#endif
 
 #include <Elementary.h>
 #include <Efreet.h>
@@ -565,7 +568,22 @@ config_default_font_set(Config *config, Evas *evas)
 Eina_Bool
 config_translucency_supported(void)
 {
-#ifdef __HAIKU__
+#ifdef __VOS__
+   /* V\OS shows what is behind a window only with the compositing app_server:
+    * ask the compositor whether that is the one running */
+   static int supported = -1;
+
+   if (supported < 0)
+     {
+        void *shim = dlopen("/usr/lib/vos-composite/vos_composite_shim.so",
+                            RTLD_NOW | RTLD_LOCAL);
+        Eina_Bool (*is_composited)(void) = NULL;
+
+        if (shim) is_composited = dlsym(shim, "is_composited_desktop");
+        supported = is_composited && is_composited();
+     }
+   return supported;
+#elif defined(__HAIKU__)
    return EINA_FALSE;
 #else
    return EINA_TRUE;

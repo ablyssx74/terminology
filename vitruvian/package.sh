@@ -2,7 +2,7 @@
 # Builds terminology-vitruvian_<version>_amd64.deb from what vitruvian/build.sh installed into DESTDIR.
 #   vitruvian/package.sh DESTDIR [OUTDIR]
 set -e
-ver=1.14.0-2
+ver=1.14.0-3
 P=usr/lib/efl-vitruvian
 here=$(cd "$(dirname "$0")/.." && pwd)
 out=${2:-.}
@@ -32,7 +32,7 @@ Package: terminology-vitruvian
 Version: $ver
 Architecture: amd64
 Maintainer: ablyssx74 <noreply@users.noreply.github.com>
-Depends: vos (>= 0.7.0+git250), vos (<< 0.8~), efl-vitruvian (>= 1.28.99-2)
+Depends: vos (>= 0.7.0+git250), vos (<< 0.8~), efl-vitruvian (>= 1.28.99-4)
 Section: x11
 Priority: optional
 Description: Terminology, the Enlightenment terminal emulator, for Vitruvian
