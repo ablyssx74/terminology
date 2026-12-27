@@ -19,6 +19,15 @@ published.
   are not quoted.
 * dragging links or text out of the window is not implemented.
 
+## Revision 11 (2026-12-27)
+
+Tag `haiku-1.14.0-11`, source `db99bc1`.
+[Changes since revision 10](https://github.com/ablyssx74/terminology/compare/haiku-1.14.0-10...haiku-1.14.0-11)
+
+* the Translucent setting works on RenkuOS: what is behind the window shows
+  through its background. It stays grayed out where the desktop is not
+  composited. Needs `efl` revision 13.
+
 ## Revision 10 (2026-12-04)
 
 Tag `haiku-1.14.0-10`, source `07d6fec` (as revision 9).
